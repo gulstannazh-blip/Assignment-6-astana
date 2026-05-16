@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Избранное - Astana Events Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Ваши избранные события</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="favorites.html">Избранное</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="favoritesContainer" class="events-grid">
+            </div>
+        <center><button onclick="clearFavorites()" style="margin: 20px;">Очистить всё</button></center>
+    </main>
+
+    <footer>
+        <p>© 2026 Astana Events Guide. Выполнил: [Твое Имя], студент AITU.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Специальная логика для страницы избранного
+        function displayFavorites() {
+            const favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            const favEvents = events.filter(e => favorites.includes(e.id));
+            
+            const container = document.getElementById('favoritesContainer');
+            container.innerHTML = favEvents.length ? '' : '<p>Список пуст</p>';
+            
+            favEvents.forEach(event => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <h3>${event.title}</h3>
+                    <p><strong>Категория:</strong> ${event.category}</p>
+                    <p><strong>Дата:</strong> ${event.date}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function clearFavorites() {
+            localStorage.removeItem('favorites');
+            displayFavorites();
+        }
+
+        // Запуск при загрузке страницы
+        window.onload = displayFavorites;
+    </script>
+</body>
+</html>
